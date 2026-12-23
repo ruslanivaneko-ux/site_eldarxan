@@ -48,6 +48,7 @@ footer{background:#f1f1f1}
 .rip{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:currentColor;pointer-events:none;animation:rip .6s ease-out forwards}@keyframes rip{from{opacity:.4;scale:0}to{opacity:0;scale:9}}
 nav.open a{animation:drop .5s backwards}nav.open a:nth-child(2){animation-delay:.06s}nav.open a:nth-child(3){animation-delay:.12s}nav.open a:nth-child(4){animation-delay:.18s}@keyframes drop{from{opacity:0;translate:-24px 0}}
 @media(prefers-reduced-motion:reduce){.stage img.on,nav.open a,.rip{animation:none;display:revert}.rip{display:none}}
+html,body{overflow-x:hidden;overflow-x:clip;width:100%}main,footer,.hero{overflow:hidden;overflow:clip}.stage{touch-action:pan-y pinch-zoom;contain:layout}button,a,#stage{touch-action:manipulation}#stage{touch-action:pan-y pinch-zoom}
 </style></head><body>
 <header><a class="logo" href="#home">ELDAPXAH</a><button id="burger" aria-expanded="false">Меню ☰</button><nav><a href="#home">Главная</a><a href="#menu">Меню</a><a href="#about">О кофейне</a><a href="#contacts">Контакты</a></nav></header>
 <main>
