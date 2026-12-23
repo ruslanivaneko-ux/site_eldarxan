@@ -40,6 +40,14 @@ footer{background:#f1f1f1}
 .room{margin-top:40px;width:100%;display:block}
 #about .crop img{scale:1.12;object-position:8% 50%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.rv{opacity:1;transform:none}}
+.hero{background:radial-gradient(ellipse at 50% 55%,#fff 30%,#ececec);color:#111}.hero .ar{color:#111;border-color:#111}.hero .ar:hover{background:#111;color:#fff}
+.stage img.on{animation:float 5s ease-in-out infinite}@keyframes float{50%{translate:0 -12px;rotate:1.5deg}}
+.ar,.tabs button,#burger,footer a,nav a,.logo{position:relative;overflow:hidden;transition:scale .35s cubic-bezier(.3,2.2,.5,1),background-color .3s,color .3s,background-size .4s;-webkit-tap-highlight-color:transparent}
+.ar:active,.tabs button:active,#burger:active,footer a:active,nav a:active,.logo:active{scale:.88}
+@media(hover:hover){.ar:hover,.tabs button:hover{scale:1.08}}
+.rip{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:currentColor;pointer-events:none;animation:rip .6s ease-out forwards}@keyframes rip{from{opacity:.4;scale:0}to{opacity:0;scale:9}}
+nav.open a{animation:drop .5s backwards}nav.open a:nth-child(2){animation-delay:.06s}nav.open a:nth-child(3){animation-delay:.12s}nav.open a:nth-child(4){animation-delay:.18s}@keyframes drop{from{opacity:0;translate:-24px 0}}
+@media(prefers-reduced-motion:reduce){.stage img.on,nav.open a,.rip{animation:none;display:revert}.rip{display:none}}
 </style></head><body>
 <header><a class="logo" href="#home">ELDAPXAH</a><button id="burger" aria-expanded="false">Меню ☰</button><nav><a href="#home">Главная</a><a href="#menu">Меню</a><a href="#about">О кофейне</a><a href="#contacts">Контакты</a></nav></header>
 <main>
@@ -58,10 +66,10 @@ const D=[['CAPPUCCINO','Плотный эспрессо и бархатная м
 const info=$('#info'),cups=all('#stage img');let c=0,busy=false;
 const text=i=>info.innerHTML=`<h3>${D[i][0]}</h3><p>${D[i][1]}</p><b>${D[i][2]}</b>`;text(0);
 async function go(d){if(busy)return;busy=true;
-const n=(c+d+3)%3,a=cups[c],b=cups[n],o={duration:calm?1:1100,easing:'cubic-bezier(.76,0,.18,1)',fill:'both'},x=v=>calm?'none':v;
+const n=(c+d+3)%3,a=cups[c],b=cups[n],o={duration:calm?1:600,easing:'cubic-bezier(.76,0,.18,1)',fill:'both'},x=v=>calm?'none':v;
 b.classList.add('on');
-const A=a.animate([{transform:'none',opacity:1},{transform:x(`translateX(${-d*75}%) scale(.72) rotate(${-d*7}deg)`),opacity:0}],o);
-const B=b.animate([{transform:x(`translateX(${d*85}%) scale(1.18) rotate(${d*7}deg)`),opacity:0},{transform:'none',opacity:1}],o);
+const arc=(side,turn)=>Array.from({length:13},(_,k)=>{const p=k/12,q=p*Math.PI/2;return{transform:calm?'none':`translate(${side*Math.sin(q)*85}%,${-(1-Math.cos(q))*55}%) rotate(${side*turn*p}deg) scale(${1-.55*p})`,opacity:1-p*p}});
+const A=a.animate(arc(-d,50),o),B=b.animate(arc(d,50).reverse(),o);
 const half={duration:o.duration/2,fill:'forwards',easing:'ease'};
 await info.animate([{opacity:1,transform:'none'},{opacity:0,transform:x(`translateX(${-d*30}px)`)}],half).finished;
 text(n);info.animate([{opacity:0,transform:x(`translateX(${d*30}px)`)},{opacity:1,transform:'none'}],half);
@@ -81,4 +89,8 @@ const nav=$('nav'),bg=$('#burger'),set=v=>{nav.classList.toggle('open',v);bg.set
 bg.onclick=()=>set(!nav.classList.contains('open'));nav.onclick=()=>set(false);
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.1});all('.rv').forEach(e=>io.observe(e));
 if(!calm)addEventListener('scroll',()=>all('[data-par]').forEach(e=>{const r=e.parentNode.getBoundingClientRect();e.style.setProperty('--y',(r.top+r.height/2-innerHeight/2)*-.06+'px')}),{passive:true});
+
+addEventListener('pointerdown',e=>{const b=e.target.closest('button,nav a,footer a,.logo');if(!b||calm)return;const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rip';s.style.left=e.clientX-r.left+'px';s.style.top=e.clientY-r.top+'px';b.append(s);setTimeout(()=>s.remove(),600)});
+all('a[href^="#"]').forEach(l=>l.addEventListener('click',e=>{e.preventDefault();$(l.getAttribute('href')).scrollIntoView({behavior:calm?'auto':'smooth'})}));
+all('.ar').forEach(b=>b.addEventListener('click',()=>calm||b.animate([{rotate:'0deg'},{rotate:(b.id=='next'?360:-360)+'deg'}],{duration:700,easing:'cubic-bezier(.3,1.4,.5,1)'})));
 </script></body></html>
