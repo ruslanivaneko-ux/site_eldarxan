@@ -46,9 +46,9 @@ footer{background:#f1f1f1}
 <div class="hero" id="home"><h1>ELDAPXAH</h1><p>Кофе. Атмосфера. Момент.</p>
 <div class="stage" id="stage"><img class="on" data-i="0" alt="Капучино"><img data-i="1" alt="Латте"><img data-i="2" alt="Раф"></div>
 <div class="row"><button class="ar" id="prev" aria-label="Предыдущий напиток">←</button><div id="info" aria-live="polite"></div><button class="ar" id="next" aria-label="Следующий напиток">→</button></div></div>
-<section id="about" class="two"><div class="rv"><h2>Маленький ритуал большого города</h2><p>ELDAPXAH началась с простой идеи: чашке кофе нужно время. Мы берём свежеобжаренное зерно, настраиваем помол каждое утро и взбиваем молоко под каждый заказ.</p><br><p>Внутри тихая музыка, графит, тёмное дерево и столики, за которыми не торопят.</p></div><div class="crop rv"><img data-i="3" data-par alt="Стойка с выпечкой в зале ELDAPXAH"></div></section>
+<section id="about"><div class="rv"><h2>Маленький ритуал большого города</h2><p>ELDAPXAH началась с простой идеи: чашке кофе нужно время. Мы берём свежеобжаренное зерно, настраиваем помол каждое утро и взбиваем молоко под каждый заказ.</p><br><p>Внутри тихая музыка, графит, тёмное дерево и столики, за которыми не торопят.</p></div></section>
 <section id="menu"><h2>Меню</h2><div class="tabs" id="tabs"></div><div id="cards"></div></section>
-<section class="dark" id="mood"><h2 class="rv">Атмосфера</h2><p class="rv">Шум кофемолки, тёплая керамика и рисунок на молоке, который живёт несколько минут.</p><img class="room rv" data-i="3" alt="Зал кофейни: деревянные стены, чёрные лампы, белые стулья"><div class="mood"><div class="crop rv"><img data-i="1" data-par alt="Рисунок на латте"></div><div class="crop rv"><img data-i="2" data-par alt="Рисунок на рафе"></div></div></section>
+<section class="dark" id="mood"><h2 class="rv">Атмосфера</h2><p class="rv">Шум кофемолки, тёплая керамика и рисунок на молоке, который живёт несколько минут.</p><img class="room rv" data-i="3" alt="Зал кофейни: деревянные стены, чёрные лампы, белые стулья"></section>
 </main>
 <footer><section id="contacts" class="two"><div><h2>Заходите</h2><p>ул. Тихая, 12, Москва<br>Пн–Пт 8:00–22:00<br>Сб–Вс 9:00–23:00</p></div><div><p><a href="tel:+74950000000">+7 (495) 000-00-00</a></p><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a><a href="https://t.me" target="_blank" rel="noopener">Telegram</a><a href="https://vk.com" target="_blank" rel="noopener">ВКонтакте</a></div></section></footer>
 <script>
@@ -73,7 +73,7 @@ const M={'Кофе':[['Капучино','Эспрессо и бархатная
 'Чай':[['Сенча','Свежий зелёный чай',290],['Эрл Грей','Чёрный чай с бергамотом',290],['Облепиховый','С мёдом и апельсином',340]],
 'Авторские напитки':[['Раф «Лаванда»','Сливочный, с цветочной нотой',430,2],['Латте «Солёная карамель»','Домашняя карамель и морская соль',420,1],['Капучино «Апельсин»','Цедра и пряности',390,0]],
 'Десерты':[['Баскский чизкейк','Карамельная корочка, кремовый центр',450],['Круассан','Сливочное масло, слоёное тесто',260],['Тирамису','Маскарпоне и наш эспрессо',420]]};
-function menu(k){$('#cards').innerHTML=M[k].map(([n,t,p,i])=>`<article class="card${i==null?' text':''}">${i==null?'':`<figure><img loading="lazy" src="${IMG[i]}" alt="${n}"></figure>`}<div><h3>${n}</h3><b>${p} ₽</b></div><p>${t}</p></article>`).join('');
+function menu(k){$('#cards').innerHTML=M[k].map(([n,t,p])=>`<article class="card text"><div><h3>${n}</h3><b>${p} ₽</b></div><p>${t}</p></article>`).join('');
 all('#tabs button').forEach(b=>{b.classList.toggle('on',b.textContent==k);b.setAttribute('aria-pressed',b.textContent==k)});
 if(!calm)$('#cards').animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],500)}
 Object.keys(M).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>menu(k);$('#tabs').append(b)});menu('Кофе');
