@@ -23,7 +23,7 @@ function menu(k){$('#cards').innerHTML=M[k].map(([n,t,p])=>`<article class="card
 all('#tabs button').forEach(b=>{b.classList.toggle('on',b.textContent==k);b.setAttribute('aria-pressed',b.textContent==k)});
 if(!calm)$('#cards').animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],500)}
 Object.keys(M).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>menu(k);$('#tabs').append(b)});menu('Кофе');
-const nav=$('nav'),bg=$('#burger'),set=v=>{nav.classList.toggle('open',v);bg.setAttribute('aria-expanded',v)};
+const nav=$('nav'),bg=$('#burger'),set=v=>{bg.setAttribute('aria-expanded',v);if(v){nav.classList.add('open');return}if(!nav.classList.contains('open')||nav.dataset.closing)return;if(calm){nav.classList.remove('open');return}nav.dataset.closing=1;const run=[...nav.children].reverse().map((l,i)=>l.animate([{opacity:1,translate:'0 0'},{opacity:0,translate:'-24px 0'}],{duration:320,delay:i*60,easing:'ease-in',fill:'forwards'}));const p=nav.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 0 100% 0)'}],{duration:380,delay:380,easing:'cubic-bezier(.76,0,.18,1)',fill:'forwards'});p.onfinish=()=>{nav.classList.remove('open');delete nav.dataset.closing;p.cancel();run.forEach(a=>a.cancel())}};
 bg.onclick=()=>set(!nav.classList.contains('open'));nav.onclick=()=>set(false);
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.1});all('.rv').forEach(e=>io.observe(e));
 if(!calm)addEventListener('scroll',()=>all('[data-par]').forEach(e=>{const r=e.parentNode.getBoundingClientRect();e.style.setProperty('--y',(r.top+r.height/2-innerHeight/2)*-.06+'px')}),{passive:true});
